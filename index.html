@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Bakery</title>
+
+<style>
+/* ===== BODY ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        135deg,
+        #ffd1dc 0%,
+        #ffb6c1 30%,
+        #ffc0cb 60%,
+        #ffe4e1 100%
+    );
+    background-size: 400% 400%;
+    animation: waveBg 12s ease infinite;
+}
+
+@keyframes waveBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== HEADER ===== */
+header {
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+    color: #8b004b;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    align-items: center;
+}
+
+header a {
+    text-decoration: none;
+    color: #5a0030;
+    font-weight: bold;
+}
+
+/* ===== BUTTONS ===== */
+.signup-btn,
+.sasione-btn {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 2px solid #c2185b;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.signup-btn {
+    background: #ff1493;
+    color: white;
+}
+
+.sasione-btn {
+    background: white;
+    color: #c2185b;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown { position: relative; }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 8px 12px;
+    color: #5a0030;
+}
+
+.dropdown.active .dropdown-content {
+    display: block;
+}
+
+/* ===== MAIN ===== */
+main {
+    padding: 60px 10%;
+    background: linear-gradient(
+        135deg,
+        #ffd1dc 0%,
+        #ffb6c1 30%,
+        #ffc0cb 60%,
+        #ffe4e1 100%
+    );
+    background-size: 400% 400%;
+    animation: waveMain 12s ease infinite;
+}
+
+@keyframes waveMain {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== HERO ===== */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-title {
+    font-size: 48px;
+    color: #8b004b;
+    margin-bottom: 15px;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    color: #5a0030;
+    margin-bottom: 30px;
+}
+
+.hero-btn {
+    padding: 14px 34px;
+    border-radius: 30px;
+    border: none;
+    background: #c2185b;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero-image img {
+    width: 360px;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== INFO SECTION ===== */
+.info {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.info h2 {
+    font-size: 36px;
+    color: #8b004b;
+}
+
+.info p {
+    max-width: 850px;
+    margin: 20px auto;
+    color: #5a0030;
+    line-height: 1.7;
+}
+
+.info img {
+    width: 420px;
+    margin: 30px 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* ===== SLIDER ===== */
+.slider {
+    margin-top: 100px;
+    text-align: center;
+}
+
+.slider-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: 0.5;
+    color: #5a0030;
+}
+
+.slider-btn.active { opacity: 1; }
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.gallery-set { display: none; gap: 12px; }
+.gallery-set.active { display: flex; }
+
+.gallery-set svg {
+    width: 140px;
+    height: 90px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* ===== SLIDER COLORS (HEADER PALETTE) ===== */
+.gallery-set:nth-child(1) svg:nth-child(1) rect { fill: #ffd1dc; }
+.gallery-set:nth-child(1) svg:nth-child(2) rect { fill: #ffb6c1; }
+.gallery-set:nth-child(1) svg:nth-child(3) rect { fill: #ffc0cb; }
+
+.gallery-set:nth-child(2) svg:nth-child(1) rect { fill: #ff1493; }
+.gallery-set:nth-child(2) svg:nth-child(2) rect { fill: #c2185b; }
+.gallery-set:nth-child(2) svg:nth-child(3) rect { fill: #8b004b; }
+
+.gallery-set:nth-child(3) svg:nth-child(1) rect { fill: #ffe4e1; }
+.gallery-set:nth-child(3) svg:nth-child(2) rect { fill: #ffb6c1; }
+.gallery-set:nth-child(3) svg:nth-child(3) rect { fill: #ff1493; }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const dropdown = document.querySelector('.dropdown');
+    const btn = document.querySelector('.sasione-btn');
+
+    btn.addEventListener('click', e => {
+        e.stopPropagation();
+        dropdown.classList.toggle('active');
+    });
+
+    document.addEventListener('click', () => {
+        dropdown.classList.remove('active');
+    });
+
+    const sliderBtns = document.querySelectorAll('.slider-btn');
+    const sets = document.querySelectorAll('.gallery-set');
+
+    function setActive(i) {
+        sliderBtns.forEach((b,idx)=>b.classList.toggle('active', idx===i));
+        sets.forEach((s,idx)=>s.classList.toggle('active', idx===i));
+    }
+
+    sliderBtns.forEach((b,i)=>b.onclick=()=>setActive(i));
+    setActive(0);
+});
+</script>
+</head>
+
+<body>
+
+<header>
+    <h2>Cour</h2>
+    <nav>
+        <ul>
+            <li><a href="#">Aboms</a></li>
+            <li><a href="#">Usome</a></li>
+            <li><a href="#">Abouts</a></li>
+
+            <li class="dropdown">
+                <button class="sasione-btn">Sasione ▼</button>
+                <div class="dropdown-content">
+                    <a href="#">Cakes</a>
+                    <a href="#">Desserts</a>
+                    <a href="#">Drinks</a>
+                </div>
+            </li>
+
+            <li><button class="signup-btn">Sign up</button></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1 class="hero-title">Sweet Moments Every Day</h1>
+        <h3 class="hero-subtitle">Fresh desserts made with love</h3>
+        <button class="hero-btn">Order sweets</button>
+    </div>
+
+    <div class="hero-image">
+        <img src="vvv.png" alt="Dessert">
+    </div>
+</section>
+
+<!-- INFO -->
+<section class="info">
+    <h2>We Care About You</h2>
+
+    <p>
+        We create our desserts using only fresh and high-quality milk.
+        Every ingredient is carefully selected from trusted farms.
+        Our bakery follows traditional recipes with modern standards.
+        We never use artificial additives or preservatives.
+        Each product is made daily to ensure freshness.
+        We value your health and taste experience.
+        That is why every dessert is made with love and care.
+    </p>
+
+    <img width="250" src="nnn.png" alt="Milk quality">
+
+    <p>
+        Our team focuses on quality ingredients and natural flavors.
+        Fresh milk, real butter, and premium flour are our foundation.
+        We believe great desserts start with honest products.
+        Every recipe is tested and improved.
+        Customer satisfaction is our priority.
+        We bake with passion every single day.
+        Because you deserve the best sweets.
+    </p>
+</section>
+
+<!-- SLIDER -->
+<section class="slider">
+    <h2>Our Bakery</h2>
+
+    <button class="slider-btn">•</button>
+    <button class="slider-btn">•</button>
+    <button class="slider-btn">•</button>
+
+    <div class="gallery">
+        <div class="gallery-set">
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+        </div>
+        <div class="gallery-set">
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+        </div>
+        <div class="gallery-set">
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+            <svg><rect width="100%" height="100%" /></svg>
+        </div>
+    </div>
+</section>
+
+</main>
+
+</body>
+</html>
